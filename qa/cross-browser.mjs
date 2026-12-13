@@ -138,7 +138,7 @@ for (const [name, engine, ctxOpts, launchOpts = {}] of RUNS) {
     await sleep(6000);
     const wins = await page.evaluate(() => [...document.querySelectorAll('.browser')].map((w) => ({ src: w.dataset.src, live: w.classList.contains('is-live'), shot: w.classList.contains('is-shot') })));
     const scrolled = [];
-    for (const [host, sel] of [['beautyandwellnessny.com', '[data-src*="beautyandwellness"]'], ['smilesbynilou.com', '[data-src*="smilesbynilou"]']]) {
+    for (const [host, sel] of [['beautyandwellness-portfolio.vercel.app', '[data-src*="beautyandwellness"]'], ['smilesbynilou.com', '[data-src*="smilesbynilou"]']]) {
       const f = page.frames().find((f) => f.url().includes(host));
       if (!f) { scrolled.push(host + ' no frame'); continue; }
       await page.locator(sel).scrollIntoViewIfNeeded(); await sleep(400);

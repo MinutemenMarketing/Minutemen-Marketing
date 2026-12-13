@@ -2157,6 +2157,11 @@ html:not(.motion) .beat--1::before {
   gap: clamp(24px, 2.6vw, 36px);
   padding-block: clamp(56px, 7vw, 104px);
 }
+/* The intro's hairline already does the separating, so the first project sits
+   closer under it than the projects sit to each other (Noah, 2026-12-13). */
+.projects > .project:first-child {
+  padding-block-start: clamp(28px, 3.4vw, 52px);
+}
 .project + .project {
   /* the hairline spans the content width, like the divider under the intro */
   background: linear-gradient(var(--rule), var(--rule)) top center / calc(100% - 2 * var(--gutter)) 1px no-repeat;
