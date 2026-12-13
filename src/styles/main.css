@@ -2154,7 +2154,10 @@ html:not(.motion) .beat--1::before {
   padding-block: 0 var(--band);
 }
 .project {
-  gap: clamp(24px, 2.6vw, 36px);
+  /* Tightened 2026-12-13 (Noah: the block read too airy). Was
+     clamp(24px, 2.6vw, 36px); the padding between projects is unchanged, so
+     each case study holds together while the list still breathes. */
+  gap: clamp(16px, 1.8vw, 24px);
   padding-block: clamp(56px, 7vw, 104px);
 }
 /* The intro's hairline already does the separating, so the first project sits
@@ -2168,17 +2171,17 @@ html:not(.motion) .beat--1::before {
 }
 .project__head {
   display: grid;
-  gap: 10px;
+  gap: 6px;
   justify-items: start;
 }
 .brief {
   display: grid;
-  gap: 24px;
+  gap: 20px;
 }
 @media (min-width: 768px) {
   .brief {
     grid-template-columns: 1fr 1fr;
-    gap: clamp(32px, 4vw, 64px);
+    gap: clamp(28px, 3vw, 48px);
   }
 }
 .brief__label {
