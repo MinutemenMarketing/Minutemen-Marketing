@@ -9,7 +9,7 @@ import Lenis from 'lenis';
 import { CHOREO } from './hero/choreography.js';
 import { initCarousel } from './carousel.js';
 import { initContact } from './contact.js';
-import { initFrames } from './portfolio.js';
+import { initFrames, initProjectRail } from './portfolio.js';
 import { inject as injectAnalytics } from '@vercel/analytics';
 import { injectSpeedInsights } from '@vercel/speed-insights';
 import { SITE } from './site-config.js';
@@ -71,6 +71,8 @@ $$('a', sheet).forEach((a) => a.addEventListener('click', () => setMenu(false)))
 const carousel = $('[data-carousel]');
 if (carousel) initCarousel(carousel, { reduceMotion });
 initFrames($$('[data-frame]'));
+// Before initPage() collects a[href^="#"], so the rail links inherit its scrolling.
+initProjectRail($('.projects'));
 const form = $('[data-form]');
 if (form) initContact(form);
 

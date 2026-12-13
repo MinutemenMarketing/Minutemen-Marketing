@@ -97,3 +97,92 @@ function mount(win) {
   fit();
   view.append(frame);
 }
+
+/* ---------- Project index rail ----------
+   A standing version of the site's shot line: a hairline down the left of the
+   case-study list with the same 7px --flash ball the .shot device carries at
+   its tip. The ball marks the project you are reading and travels as you
+   scroll, so the index reports position instead of decorating the margin.
+
+   Built from the list itself, so adding a project to portfolio/index.html adds
+   its stop here with no edit. Below two projects an index is noise, so there
+   isn't one. Links are plain in-page anchors, inserted before main.js collects
+   a[href^="#"], so they inherit the site's land-under-the-nav-and-focus
+   behaviour rather than repeating that scroll logic here. */
+export function initProjectRail(list) {
+  if (!list) return;
+  const projects = [...list.querySelectorAll('.project[id]')];
+  if (projects.length < 2) return;
+
+  const wrap = document.createElement('div');
+  wrap.className = 'projects-wrap';
+  list.parentNode.insertBefore(wrap, list);
+  wrap.append(list);
+
+  const nav = document.createElement('nav');
+  nav.className = 'rail';
+  nav.setAttribute('aria-label', 'Projects');
+  nav.innerHTML =
+    '<div class="rail__inner">' +
+    '<span class="rail__line" aria-hidden="true"></span>' +
+    '<span class="rail__ball" aria-hidden="true"></span>' +
+    '<ol class="rail__list"></ol>' +
+    '</div>';
+
+  const ol = nav.querySelector('.rail__list');
+  const links = projects.map((p, i) => {
+    const num = p.querySelector('.project__num')?.textContent.trim() || String(i + 1).padStart(2, '0');
+    const name = p.querySelector('.project__name')?.textContent.replace(/\s+/g, ' ').trim() || p.id;
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.className = 'rail__link';
+    a.href = '#' + p.id;
+    a.innerHTML = '<span class="rail__num"></span><span class="rail__name"></span>';
+    a.querySelector('.rail__num').textContent = num;
+    a.querySelector('.rail__name').textContent = name;
+    li.append(a);
+    ol.append(li);
+    return a;
+  });
+
+  wrap.prepend(nav);
+
+  let active = -1;
+  const place = () => {
+    const a = links[active < 0 ? 0 : active];
+    if (!a) return;
+    nav.style.setProperty('--ball-y', Math.round(a.offsetTop + a.offsetHeight / 2 - 3.5) + 'px');
+  };
+  const setActive = (i) => {
+    if (i === active || i < 0) return;
+    active = i;
+    links.forEach((a, n) => (n === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    place();
+  };
+
+  // A band across the upper middle of the viewport: whichever project crosses
+  // it is the one being read. The topmost wins when two overlap on a short
+  // project, so the index never flickers between neighbours.
+  const seen = new Set();
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
+        if (!seen.size) return;
+        setActive(Math.min(...[...seen].map((p) => projects.indexOf(p))));
+      },
+      { rootMargin: '-28% 0px -56% 0px' },
+    );
+    projects.forEach((p) => io.observe(p));
+  }
+
+  // Placed and revealed synchronously: reading offsetTop has already forced
+  // layout, and a requestAnimationFrame never fires while the tab is in the
+  // background, which left the ball invisible on a page opened in a new tab.
+  setActive(0);
+  place();
+  nav.classList.add('is-ready');
+  // The display face changes the link heights when it swaps in.
+  document.fonts?.ready.then(place);
+  window.addEventListener('resize', place);
+}

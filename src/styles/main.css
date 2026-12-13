@@ -2153,6 +2153,121 @@ html:not(.motion) .beat--1::before {
   gap: 0;
   padding-block: 0 var(--band);
 }
+
+/* ---------- Project index rail (2026-12-13) ----------
+   The hero shot line stood upright: a hairline down the left of the case-study
+   list carrying the same 7px --flash ball as .shot. The ball sits on the
+   project being read and travels as you scroll, so the rail reports position
+   rather than decorating the margin. Built from the list by src/portfolio.js,
+   so a new project gets a stop with no edit here.
+
+   It lives inside the list column (the list is padded to make room) rather
+   than floating in the page margin: at common laptop widths the margin beside
+   the 1240px shell is only ~80px, which cannot hold a readable client name. */
+.projects-wrap {
+  position: relative;
+}
+.rail {
+  display: none;
+}
+@media (min-width: 1120px) {
+  /* Scoped to the wrapper the script creates, so the list is only indented
+     when there is actually a rail to put in the gap: the custom property also
+     has to live on their shared parent, since .rail is the list's sibling. */
+  .projects-wrap {
+    --rail-w: clamp(208px, 17vw, 268px);
+  }
+  .projects-wrap .projects {
+    padding-inline-start: var(--rail-w);
+  }
+  .projects-wrap .rail {
+    display: block;
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: var(--rail-w);
+    /* the hairline lands on the page gutter, in line with the shell above it */
+    padding-inline: var(--gutter) 28px;
+  }
+  .rail__inner {
+    position: relative;
+    /* clears the fixed nav, then sits a little below it so the index reads as
+       part of the list rather than a second navigation bar */
+    position: sticky;
+    top: calc(var(--nav-h) + 56px);
+  }
+}
+.rail__line {
+  position: absolute;
+  inset-block: 6px;
+  inset-inline-start: 0;
+  width: 1px;
+  background: var(--rule);
+}
+.rail__ball {
+  position: absolute;
+  inset-inline-start: -3px;
+  top: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--flash);
+  opacity: 0;
+  transform: translateY(var(--ball-y, 0));
+  transition:
+    transform var(--dur) var(--ease),
+    opacity var(--micro) linear;
+}
+.rail.is-ready .rail__ball {
+  opacity: 1;
+}
+.rail__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rail__link {
+  display: block;
+  padding: 10px 0 10px 22px;
+  text-decoration: none;
+}
+.rail__num {
+  display: block;
+  font: 500 0.6875rem/1 var(--display);
+  letter-spacing: 0.18em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+  opacity: 0.65;
+  transition: opacity var(--micro) var(--ease);
+}
+.rail__name {
+  display: block;
+  margin-top: 5px;
+  font: 400 0.9375rem/1.3 var(--display);
+  color: var(--ink-2);
+  text-wrap: balance;
+  transition: color var(--micro) var(--ease);
+}
+.rail__link:hover .rail__name,
+.rail__link[aria-current='true'] .rail__name {
+  color: var(--ink);
+}
+.rail__link[aria-current='true'] .rail__name {
+  font-weight: 600;
+}
+.rail__link[aria-current='true'] .rail__num {
+  opacity: 1;
+}
+.rail__link:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rail__ball {
+    transition: none;
+  }
+}
 .project {
   /* Tightened 2026-12-13 (Noah: the block read too airy). Was
      clamp(24px, 2.6vw, 36px); the padding between projects is unchanged, so
