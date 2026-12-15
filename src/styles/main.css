@@ -2161,36 +2161,45 @@ html:not(.motion) .beat--1::before {
    rather than decorating the margin. Built from the list by src/portfolio.js,
    so a new project gets a stop with no edit here.
 
-   It lives inside the list column (the list is padded to make room) rather
-   than floating in the page margin: at common laptop widths the margin beside
-   the 1240px shell is only ~80px, which cannot hold a readable client name. */
-.projects-wrap {
-  position: relative;
-}
+   It lives inside the list column rather than floating in the page margin: at
+   common laptop widths the margin beside the 1240px shell is only ~80px, which
+   cannot hold a readable client name. */
 .rail {
   display: none;
 }
 @media (min-width: 1120px) {
-  /* Scoped to the wrapper the script creates, so the list is only indented
-     when there is actually a rail to put in the gap: the custom property also
-     has to live on their shared parent, since .rail is the list's sibling. */
+  /* The wrapper the script creates becomes the shell for this stretch of the
+     page: one centred, shell-width grid of [rail][content]. Each project stops
+     being its own .shell inside it, so the rail's left edge, the page heading
+     and the divider above all share one margin and every right edge lines up.
+     (Before 2026-12-14 the wrapper ran the full viewport width with the rail
+     absolutely positioned in it and the list padded to clear the rail: that
+     put the heading, the rail and the project content on three different left
+     edges, and the content read as shoved to the right.) */
   .projects-wrap {
-    --rail-w: clamp(208px, 17vw, 268px);
-  }
-  .projects-wrap .projects {
-    padding-inline-start: var(--rail-w);
+    --rail-w: clamp(176px, 14vw, 224px);
+    --rail-gap: clamp(28px, 2.8vw, 56px);
+    display: grid;
+    grid-template-columns: var(--rail-w) minmax(0, 1fr);
+    column-gap: var(--rail-gap);
+    width: 100%;
+    max-width: calc(var(--shell) + 2 * var(--gutter));
+    margin-inline: auto;
+    padding-inline: var(--gutter);
   }
   .projects-wrap .rail {
     display: block;
-    position: absolute;
-    inset-block: 0;
-    inset-inline-start: 0;
-    width: var(--rail-w);
-    /* the hairline lands on the page gutter, in line with the shell above it */
-    padding-inline: var(--gutter) 28px;
+  }
+  .projects-wrap .project.shell {
+    max-width: none;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+  /* the hairline between projects spans the content column, not the old shell */
+  .projects-wrap .project + .project {
+    background-size: 100% 1px;
   }
   .rail__inner {
-    position: relative;
     /* clears the fixed nav, then sits a little below it so the index reads as
        part of the list rather than a second navigation bar */
     position: sticky;
@@ -2310,6 +2319,39 @@ html:not(.motion) .beat--1::before {
   max-width: 46ch;
   color: var(--ink);
   text-wrap: pretty;
+}
+/* What we built reads as a scannable list (2026-12-14). The marker is a short
+   hairline dash, not the gold ball: the ball marks your place in the rail and
+   stays the one thing on this page wearing --flash. */
+.brief__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 9px;
+  max-width: 46ch;
+  color: var(--ink);
+}
+.brief__list li {
+  position: relative;
+  padding-inline-start: 20px;
+  text-wrap: pretty;
+}
+.brief__list li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.68em;
+  width: 9px;
+  height: 1px;
+  background: var(--ink-2);
+  opacity: 0.55;
+}
+@media (max-width: 767px) {
+  /* the brief is centred on phones, so the dash would hang off the text block */
+  .brief__list { justify-items: center; }
+  .brief__list li { padding-inline-start: 0; }
+  .brief__list li::before { display: none; }
 }
 .project > .link-out {
   justify-self: start;
