@@ -1296,6 +1296,24 @@ html:not(.motion) .beat--1::before {
 .page__head .opener {
   margin-bottom: 0;
 }
+
+/* Portfolio spacing pass (2026-12-15). The page carried a lot of air between
+   the nav and the title, under the lede, and after the last project. Trimmed
+   at the section joints only: the rhythm inside a case study is untouched. */
+.page--portfolio .page__head {
+  padding-top: calc(var(--nav-h) + clamp(40px, 5.6vw, 88px));
+  padding-bottom: clamp(12px, 2.2vw, 28px);
+  gap: 20px;
+}
+.page--portfolio .divider {
+  margin-top: clamp(28px, 3.2vw, 48px);
+}
+.page--portfolio .projects {
+  padding-bottom: clamp(44px, 4.6vw, 72px);
+}
+.page--portfolio .closing {
+  padding-block: clamp(48px, 5.4vw, 84px);
+}
 .page__h {
   font: 400 clamp(2.75rem, 6.4vw, 5.75rem) / 1.02 var(--display);
   letter-spacing: -0.015em;
@@ -2167,41 +2185,43 @@ html:not(.motion) .beat--1::before {
 .rail {
   display: none;
 }
-@media (min-width: 1120px) {
-  /* The wrapper the script creates becomes the shell for this stretch of the
-     page: one centred, shell-width grid of [rail][content]. Each project stops
-     being its own .shell inside it, so the rail's left edge, the page heading
-     and the divider above all share one margin and every right edge lines up.
-     (Before 2026-12-14 the wrapper ran the full viewport width with the rail
-     absolutely positioned in it and the list padded to clear the rail: that
-     put the heading, the rail and the project content on three different left
-     edges, and the content read as shoved to the right.) */
+/* The rail sits in the page margin beside the content, not in a column of
+   its own: that keeps the page title, the divider, the project names, the
+   windows and the closing panel on ONE left edge, with the content block
+   centred on the page exactly like every other page.
+   (Before 2026-12-15 the rail took a grid column, which pushed the content
+   254px right of the title at 1512px and read as shoved over.)
+   The portfolio measure narrows to --shell 920px here so the margin can hold
+   a readable client name; below 1340px the margin cannot, so there is no rail
+   and the page returns to the normal 1240px shell. */
+@media (min-width: 1340px) {
+  .page--portfolio:has(.projects-wrap) {
+    --shell: 920px;
+    --rail-w: clamp(144px, 11.5vw, 176px);
+    --rail-gap: clamp(24px, 2.2vw, 40px);
+  }
   .projects-wrap {
-    --rail-w: clamp(176px, 14vw, 224px);
-    --rail-gap: clamp(28px, 2.8vw, 56px);
-    display: grid;
-    grid-template-columns: var(--rail-w) minmax(0, 1fr);
-    column-gap: var(--rail-gap);
-    width: 100%;
-    max-width: calc(var(--shell) + 2 * var(--gutter));
+    position: relative;
+    width: min(100% - 2 * var(--gutter), var(--shell));
     margin-inline: auto;
-    padding-inline: var(--gutter);
   }
-  .projects-wrap .rail {
-    display: block;
-  }
+  /* each project already sits in the centred wrapper, so it stops being its own shell */
   .projects-wrap .project.shell {
     max-width: none;
     margin-inline: 0;
     padding-inline: 0;
   }
-  /* the hairline between projects spans the content column, not the old shell */
   .projects-wrap .project + .project {
     background-size: 100% 1px;
   }
+  .projects-wrap .rail {
+    display: block;
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: calc(100% + var(--rail-gap));
+    width: var(--rail-w);
+  }
   .rail__inner {
-    /* clears the fixed nav, then sits a little below it so the index reads as
-       part of the list rather than a second navigation bar */
     position: sticky;
     top: calc(var(--nav-h) + 56px);
   }
@@ -2282,12 +2302,15 @@ html:not(.motion) .beat--1::before {
      clamp(24px, 2.6vw, 36px); the padding between projects is unchanged, so
      each case study holds together while the list still breathes. */
   gap: clamp(16px, 1.8vw, 24px);
-  padding-block: clamp(56px, 7vw, 104px);
+  /* 2026-12-15: was clamp(56px, 7vw, 104px), which left ~208px between two
+     projects at 1512px. The hairline does the separating; this keeps a clear
+     break without the dead band. */
+  padding-block: clamp(40px, 4.6vw, 72px);
 }
 /* The intro's hairline already does the separating, so the first project sits
    closer under it than the projects sit to each other (Noah, 2026-12-13). */
 .projects > .project:first-child {
-  padding-block-start: clamp(28px, 3.4vw, 52px);
+  padding-block-start: clamp(22px, 2.6vw, 40px);
 }
 .project + .project {
   /* the hairline spans the content width, like the divider under the intro */
