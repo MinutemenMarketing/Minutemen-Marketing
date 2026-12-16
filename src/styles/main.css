@@ -2329,6 +2329,9 @@ html:not(.motion) .beat--1::before {
   .brief {
     grid-template-columns: 1fr 1fr;
     gap: clamp(28px, 3vw, 48px);
+    /* both halves start on the same line rather than stretching to the taller
+       one, so the paragraph and the bullets read as a matched pair (2026-12-15) */
+    align-items: start;
   }
 }
 .brief__label {
