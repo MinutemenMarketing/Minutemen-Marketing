@@ -2395,12 +2395,12 @@ html:not(.motion) .beat--1::before {
   content: '';
   position: absolute;
   inset-inline-start: 0;
-  top: calc(0.72em - 3px);
-  top: calc(0.5lh - 3px);
+  top: calc(0.72em - 3.4px);
+  top: calc(0.5lh - 3.4px);
   width: 15px;
-  height: 6px;
+  height: 6.8px;
   background-color: var(--ink-2);
-  opacity: 0.75;
+  opacity: 0.9;
   -webkit-mask: url('/brand/bullet.svg') no-repeat center / contain;
   mask: url('/brand/bullet.svg') no-repeat center / contain;
 }
