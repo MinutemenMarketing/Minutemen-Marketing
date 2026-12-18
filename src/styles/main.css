@@ -2380,29 +2380,44 @@ html:not(.motion) .beat--1::before {
 }
 .brief__list li {
   position: relative;
-  padding-inline-start: 24px;
+  padding-inline-start: 42px;
   text-wrap: pretty;
 }
-/* The list marker is the brand's own bullet: a simplified cartridge silhouette drawn
-   from Noah's reference photo, in public/brand/bullet.svg. It is masked rather than
-   drawn as an <img>, so it takes its colour from the tokens and stays decorative —
-   it is a ::before, so it never reaches the accessibility tree or the text layer.
-   14x5px sits inside the text gutter; the shape is squatter than the photo (2.8:1)
-   so the point still reads at that size. `lh` centres it on the first line whatever
-   the leading; the `em` line above is the fallback where `lh` is unsupported. */
+/* The list marker is the brand own bullet: the cartridge from Noah reference
+   drawing, in public/brand/bullet.svg, at the reference own 3.9:1 proportion. It is
+   masked rather than drawn as an <img>, so it takes its colour from the tokens and
+   stays decorative: a ::before never reaches the accessibility tree or the text layer.
+   33x9.2px, because the drawing is an outline and its detail (the rim, the shoulder
+   seam, the neck, the case mouth) only survives while the strokes stay about a pixel
+   wide; below roughly 28px they grey out and it reads as a dash. Phones step down to
+   27px to protect the text column. `lh` centres it on the first line whatever the
+   leading; the `em` line above is the fallback where `lh` is unsupported. */
 .brief__list li::before,
 .legal__body li::before {
   content: '';
   position: absolute;
   inset-inline-start: 0;
-  top: calc(0.72em - 3.4px);
-  top: calc(0.5lh - 3.4px);
-  width: 15px;
-  height: 6.8px;
+  top: calc(0.72em - 4.6px);
+  top: calc(0.5lh - 4.6px);
+  width: 33px;
+  height: 9.2px;
   background-color: var(--ink-2);
   opacity: 0.9;
   -webkit-mask: url('/brand/bullet.svg') no-repeat center / contain;
   mask: url('/brand/bullet.svg') no-repeat center / contain;
+}
+/* Phones: the cartridge steps down to 27px so the text column keeps its width at 320px.
+   That is as small as this drawing goes while the rim and the two seams still separate. */
+@media (max-width: 599px) {
+  .brief__list li,
+  .legal__body li { padding-inline-start: 35px; }
+  .brief__list li::before,
+  .legal__body li::before {
+    top: calc(0.72em - 3.8px);
+    top: calc(0.5lh - 3.8px);
+    width: 27px;
+    height: 7.5px;
+  }
 }
 /* Phones used to centre the brief, which left no edge for a marker to hang on, so the
    list ran without one. The page head and the projects now share one left edge at every
@@ -2565,7 +2580,7 @@ html:not(.motion) .beat--1::before {
 }
 .legal__body li {
   position: relative;
-  padding-inline-start: 24px;
+  padding-inline-start: 42px;
 }
 .legal__body a,
 .form__privacy a {
