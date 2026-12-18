@@ -2325,7 +2325,12 @@ html:not(.motion) .beat--1::before {
   display: grid;
   gap: 20px;
 }
-@media (min-width: 768px) {
+/* Two columns only once each one holds a comfortable measure. At 768px they
+   came out about 39 characters wide, which wrapped the bullets hard and left
+   the two halves 49px apart, and at 900px about 391px, which did the same.
+   From 960px a column is ~418px and the halves land within a line of each
+   other; below it they stack, read better, and cannot fall out of step. */
+@media (min-width: 960px) {
   .brief {
     grid-template-columns: 1fr 1fr;
     gap: clamp(28px, 3vw, 48px);
@@ -2354,8 +2359,13 @@ html:not(.motion) .beat--1::before {
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 9px;
-  max-width: 46ch;
+  /* 2026-12-17: the list ran about a line taller than the paragraph beside it,
+     which left a band of white under the shorter column. Short scannable items
+     carry a tighter leading than running prose, and the measure follows the
+     column instead of stopping short of it, so the two halves land level. */
+  gap: 8px;
+  max-width: 52ch;
+  line-height: 1.5;
   color: var(--ink);
 }
 .brief__list li {
