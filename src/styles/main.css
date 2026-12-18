@@ -1302,11 +1302,14 @@ html:not(.motion) .beat--1::before {
    at the section joints only: the rhythm inside a case study is untouched. */
 .page--portfolio .page__head {
   padding-top: calc(var(--nav-h) + clamp(40px, 5.6vw, 88px));
-  padding-bottom: clamp(12px, 2.2vw, 28px);
+  /* 2026-12-18: the subtitle, the rule and the first project name sat ~116px apart
+     on a 1512px screen, which read as a blank band across the page. The rule is a
+     joint between two blocks, not a section break, so it now sits close to both. */
+  padding-bottom: clamp(6px, 0.8vw, 12px);
   gap: 20px;
 }
 .page--portfolio .divider {
-  margin-top: clamp(28px, 3.2vw, 48px);
+  margin-top: clamp(14px, 1.5vw, 22px);
 }
 .page--portfolio .projects {
   padding-bottom: clamp(44px, 4.6vw, 72px);
@@ -1480,10 +1483,12 @@ html:not(.motion) .beat--1::before {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-/* A 1440x900 desktop viewport, scaled to the window (src/portfolio.js sets --frame-scale). */
+/* A 1600x900 desktop viewport, scaled to the window (src/portfolio.js sets --frame-scale).
+   16:9 since 2026-12-18, so each window reads as a site on a widescreen monitor rather
+   than the old 16:10 laptop; the embedded viewport matches, so nothing is cropped. */
 .browser__view {
   position: relative;
-  aspect-ratio: 1440 / 900;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #fff;
 }
@@ -1499,7 +1504,7 @@ html:not(.motion) .beat--1::before {
   position: absolute;
   top: 0;
   left: 0;
-  width: var(--frame-w, 1440px);
+  width: var(--frame-w, 1600px);
   height: var(--frame-h, 900px);
   transform: scale(var(--frame-scale, 1));
   transform-origin: 0 0;
@@ -2195,10 +2200,15 @@ html:not(.motion) .beat--1::before {
    a readable client name; below 1340px the margin cannot, so there is no rail
    and the page returns to the normal 1240px shell. */
 @media (min-width: 1340px) {
+  /* The column was pinned at 920px so the rail always cleared it, which left the
+     previews narrower on a 1512px screen than on a 1180px one. It now takes every
+     pixel the rail does not need (2026-12-18): the rail lives in the margin, so the
+     column can be the viewport less the rail, its gap and a little air, on both
+     sides to keep the content centred. The rail itself is a touch narrower. */
   .page--portfolio:has(.projects-wrap) {
-    --shell: 920px;
-    --rail-w: clamp(144px, 11.5vw, 176px);
-    --rail-gap: clamp(24px, 2.2vw, 40px);
+    --rail-w: clamp(136px, 10.5vw, 168px);
+    --rail-gap: clamp(20px, 1.9vw, 34px);
+    --shell: min(1200px, calc(100vw - 2 * (var(--rail-w) + var(--rail-gap) + 28px)));
   }
   .projects-wrap {
     position: relative;
@@ -2310,7 +2320,7 @@ html:not(.motion) .beat--1::before {
 /* The intro's hairline already does the separating, so the first project sits
    closer under it than the projects sit to each other (Noah, 2026-12-13). */
 .projects > .project:first-child {
-  padding-block-start: clamp(22px, 2.6vw, 40px);
+  padding-block-start: clamp(16px, 1.7vw, 26px);
 }
 .project + .project {
   /* the hairline spans the content width, like the divider under the intro */
@@ -2370,42 +2380,41 @@ html:not(.motion) .beat--1::before {
 }
 .brief__list li {
   position: relative;
-  padding-inline-start: 20px;
+  padding-inline-start: 24px;
   text-wrap: pretty;
 }
-.brief__list li::before {
+/* The list marker is the brand's own bullet: a simplified cartridge silhouette drawn
+   from Noah's reference photo, in public/brand/bullet.svg. It is masked rather than
+   drawn as an <img>, so it takes its colour from the tokens and stays decorative —
+   it is a ::before, so it never reaches the accessibility tree or the text layer.
+   14x5px sits inside the text gutter; the shape is squatter than the photo (2.8:1)
+   so the point still reads at that size. `lh` centres it on the first line whatever
+   the leading; the `em` line above is the fallback where `lh` is unsupported. */
+.brief__list li::before,
+.legal__body li::before {
   content: '';
   position: absolute;
   inset-inline-start: 0;
-  top: 0.68em;
-  width: 9px;
-  height: 1px;
-  background: var(--ink-2);
-  opacity: 0.55;
+  top: calc(0.72em - 3px);
+  top: calc(0.5lh - 3px);
+  width: 15px;
+  height: 6px;
+  background-color: var(--ink-2);
+  opacity: 0.75;
+  -webkit-mask: url('/brand/bullet.svg') no-repeat center / contain;
+  mask: url('/brand/bullet.svg') no-repeat center / contain;
 }
-@media (max-width: 767px) {
-  /* the brief is centred on phones, so the dash would hang off the text block */
-  .brief__list { justify-items: center; }
-  .brief__list li { padding-inline-start: 0; }
-  .brief__list li::before { display: none; }
-}
+/* Phones used to centre the brief, which left no edge for a marker to hang on, so the
+   list ran without one. The page head and the projects now share one left edge at every
+   width (2026-12-18), so the bullet sits in the gutter here exactly as it does on desktop
+   and wrapped lines stay against the text. */
 .project > .link-out {
   justify-self: start;
   margin-top: 0;
 }
-@media (max-width: 767px) {
-  .project__head,
-  .brief__item {
-    justify-items: center;
-    text-align: center;
-  }
-  .brief__item p {
-    margin-inline: auto;
-  }
-  .project > .link-out {
-    justify-self: center;
-  }
-}
+/* Phones centred the project name, the brief and the button while the page title and
+   subtitle above them stayed on the gutter, so the header and the projects sat on two
+   different grids. They share one left edge now (2026-12-18). */
 
 /* ---------- Contact layout (2026-11-08) ----------
    Desktop: the form in a defined panel on the left, the details on the right. Mobile: stacked, form
@@ -2551,8 +2560,12 @@ html:not(.motion) .beat--1::before {
   display: grid;
   gap: 0.3em;
   margin: 0;
-  padding-left: 1.2em;
-  list-style: disc;
+  padding: 0;
+  list-style: none;
+}
+.legal__body li {
+  position: relative;
+  padding-inline-start: 24px;
 }
 .legal__body a,
 .form__privacy a {
@@ -2614,7 +2627,8 @@ html:not(.motion) .beat--1::before {
        (--chrome-h, measured by src/portfolio.js), the two 16px gaps, the bar, bezel and 16px air. */
     --screen-h: min(62svh - 38px, 100svh - var(--nav-h) - var(--chrome-h, 150px) - 86px);
     width: min(100%, 340px, calc(var(--screen-h) * 9 / 16 + 12px));
-    justify-self: center;
+    /* on the same left edge as the title, the project name and the brief (2026-12-18) */
+    justify-self: start;
     border: 6px solid #0d1626;
     border-radius: 26px;
     background: #0d1626;

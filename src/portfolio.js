@@ -6,7 +6,7 @@
 const FRAME_TIMEOUT = 15000;
 // Each site renders at a standard laptop viewport and is scaled to fit its window, so the layout is
 // exactly what a desktop visitor sees (Noah, 2026-11-08), on every screen size.
-const DESKTOP = { w: 1440, h: 900 };
+const DESKTOP = { w: 1600, h: 900 };
 const MIN_NATIVE = 1024;
 // Phone windows render the site at the window's own width (its real mobile layout), but never
 // narrower than the narrowest real phone: below 320px the client sites' text runs off the side.
