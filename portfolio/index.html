@@ -80,15 +80,21 @@
               </ul>
             </div>
           </div>
-          <!-- The window is the live site, not a picture of it. There is deliberately no
-               screenshot behind this frame (2026-12-18, Noah): if smilesbynilou.com refuses
-               the frame the window is empty and the refusal is visible, rather than being
-               papered over by an image a visitor cannot click. The site sends
-               Content-Security-Policy: frame-ancestors, so the origin asking to frame it has
-               to be on that list; Open Live Website below is the way out either way. -->
-          <div class="browser" data-frame data-src="https://www.smilesbynilou.com/" data-title="Smiles by Nilou website">
+          <!-- The window is the live site, not a picture of it (2026-12-18, Noah): no screenshot
+               sits behind this frame. smilesbynilou.com sends Content-Security-Policy:
+               frame-ancestors, so only the origins on that list may embed it. data-frame-hosts
+               mirrors that list. Anywhere else the browser would paint its own "refused to
+               connect" error inside the window, so we never mount the frame there and show the
+               card below instead. Keep the two lists in step: the header lives in the
+               smiles-by-nilou repo, vercel.json. -->
+          <div class="browser" data-frame data-src="https://www.smilesbynilou.com/" data-title="Smiles by Nilou website"
+               data-frame-hosts="minutemenmarketing.com www.minutemenmarketing.com minutemen-marketing-git-preview-minutemen-marketing.vercel.app minutemen-marketing-git-portfolio-copy-minutemen-marketing.vercel.app">
             <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">smilesbynilou.com</span></div>
             <div class="browser__view" data-lenis-prevent>
+              <div class="browser__offsite">
+                <p class="browser__offsite-text">The live site opens full size.</p>
+                <a class="browser__offsite-link" href="https://www.smilesbynilou.com/" target="_blank" rel="noopener">Open smilesbynilou.com <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+              </div>
             </div>
           </div>
           <a class="link-out" href="https://www.smilesbynilou.com/" target="_blank" rel="noopener">Open Live Website <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>

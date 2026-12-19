@@ -1519,6 +1519,34 @@ html:not(.motion) .beat--1::before {
 .browser.is-live .browser__frame {
   visibility: visible;
 }
+/* Off-site card (2026-12-18). Shown only when this origin is not on the embedded site's
+   frame-ancestors list, so the frame is never mounted and the browser never paints its own
+   error page in the window. On minutemenmarketing.com the live embed loads and this stays
+   hidden. */
+.browser__offsite {
+  display: none;
+  position: absolute;
+  inset: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: var(--gutter);
+  text-align: center;
+  background: var(--paper);
+}
+.browser.is-offsite .browser__offsite { display: flex; }
+.browser__offsite-text {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: clamp(0.9rem, 1.1vw, 1rem);
+}
+.browser__offsite-link {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .browser.is-shot .browser__frame {
   display: none;
 }

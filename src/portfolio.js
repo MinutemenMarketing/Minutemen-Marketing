@@ -38,8 +38,14 @@ export function initFrames(windows) {
   );
   for (const w of windows) {
     const hosts = w.dataset.frameHosts?.split(/\s+/).filter(Boolean);
-    if (hosts && !hosts.includes(location.hostname) && w.querySelector('.browser__scroll, .browser__shot')) {
-      w.classList.add('is-shot'); // framing blocked on this host: the screenshot is the window
+    if (hosts && !hosts.includes(location.hostname)) {
+      // This origin is not on the embedded site's frame-ancestors list, so the browser will
+      // refuse the frame and paint its own "refused to connect" error inside our window. A
+      // refused frame still fires load, so there is no way to catch that after mounting -- the
+      // only move is not to mount it here. A window with a screenshot behind it shows that;
+      // the Smiles window has none and shows its off-site card instead.
+      const still = w.querySelector('.browser__scroll, .browser__shot');
+      w.classList.add(still ? 'is-shot' : 'is-offsite');
       continue;
     }
     io.observe(w);
