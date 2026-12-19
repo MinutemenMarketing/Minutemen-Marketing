@@ -38,7 +38,7 @@ export function initFrames(windows) {
   );
   for (const w of windows) {
     const hosts = w.dataset.frameHosts?.split(/\s+/).filter(Boolean);
-    if (hosts && !hosts.includes(location.hostname)) {
+    if (hosts && !hosts.includes(location.hostname) && w.querySelector('.browser__scroll, .browser__shot')) {
       w.classList.add('is-shot'); // framing blocked on this host: the screenshot is the window
       continue;
     }
@@ -58,9 +58,13 @@ function mount(win) {
   frame.tabIndex = -1;
   frame.referrerPolicy = 'strict-origin-when-cross-origin';
   frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox');
-  const timer = setTimeout(() => win.classList.add('is-shot'), FRAME_TIMEOUT);
+  // Only fall back to a still if this window actually has one behind the frame. The Smiles
+  // window deliberately has none, and hiding its iframe on a slow load would leave an empty
+  // box with nothing in it at all.
+  const hasStill = !!win.querySelector('.browser__scroll, .browser__shot');
+  const timer = hasStill ? setTimeout(() => win.classList.add('is-shot'), FRAME_TIMEOUT) : null;
   frame.addEventListener('load', () => {
-    clearTimeout(timer);
+    if (timer) clearTimeout(timer);
     win.classList.remove('is-shot');
     win.classList.add('is-live');
   });

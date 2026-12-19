@@ -80,19 +80,15 @@
               </ul>
             </div>
           </div>
-          <!-- Smiles sends X-Frame-Options SAMEORIGIN. Its preview branch allows framing from
-               minutemenmarketing.com; data-frame-hosts limits the live window to that domain. -->
-          <div class="browser" data-frame data-frame-hosts="minutemenmarketing.com www.minutemenmarketing.com" data-src="https://www.smilesbynilou.com/" data-title="Smiles by Nilou website">
+          <!-- The window is the live site, not a picture of it. There is deliberately no
+               screenshot behind this frame (2026-12-18, Noah): if smilesbynilou.com refuses
+               the frame the window is empty and the refusal is visible, rather than being
+               papered over by an image a visitor cannot click. The site sends
+               Content-Security-Policy: frame-ancestors, so the origin asking to frame it has
+               to be on that list; Open Live Website below is the way out either way. -->
+          <div class="browser" data-frame data-src="https://www.smilesbynilou.com/" data-title="Smiles by Nilou website">
             <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">smilesbynilou.com</span></div>
             <div class="browser__view" data-lenis-prevent>
-              <!-- Where framing is refused: the whole live page as one 1440px desktop capture at 1x and
-                   2x (2026-11-08), scrolling inside the window like the real site. -->
-              <div class="browser__scroll" tabindex="0" aria-label="Smiles by Nilou homepage, full-page screenshot (scrollable)">
-                <picture>
-                  <source media="(max-width: 767px)" srcset="/work/smiles-full-m-780.webp" width="780" height="13550" />
-                  <img src="/work/smiles-full-1440.webp" srcset="/work/smiles-full-1440.webp 1440w, /work/smiles-full-2880.webp 2880w" sizes="(min-width: 1320px) 1240px, 92vw" width="1440" height="6601" loading="lazy" alt="The full Smiles by Nilou homepage: before-and-after photos, her story, session prices and the contact form" />
-                </picture>
-              </div>
             </div>
           </div>
           <a class="link-out" href="https://www.smilesbynilou.com/" target="_blank" rel="noopener">Open Live Website <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
