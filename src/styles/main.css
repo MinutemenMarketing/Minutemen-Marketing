@@ -1301,12 +1301,23 @@ html:not(.motion) .beat--1::before {
    the nav and the title, under the lede, and after the last project. Trimmed
    at the section joints only: the rhythm inside a case study is untouched. */
 .page--portfolio .page__head {
-  padding-top: calc(var(--nav-h) + clamp(40px, 5.6vw, 88px));
+  /* 2026-12-19: nav to eyebrow was ~88px at 1512px; now ~54px. */
+  padding-top: calc(var(--nav-h) + clamp(32px, 3.6vw, 56px));
   /* 2026-12-18: the subtitle, the rule and the first project name sat ~116px apart
      on a 1512px screen, which read as a blank band across the page. The rule is a
      joint between two blocks, not a section break, so it now sits close to both. */
   padding-bottom: clamp(6px, 0.8vw, 12px);
   gap: 20px;
+}
+/* Contact spacing pass (2026-12-19), matched to Portfolio: the same air under the nav and
+   between title and subtitle, and the form starts ~56px under the subtitle instead of ~100px. */
+.page--contact .page__head {
+  padding-top: calc(var(--nav-h) + clamp(32px, 3.6vw, 56px));
+  padding-bottom: 0;
+  gap: 20px;
+}
+.page--contact .contact-page {
+  padding-top: clamp(32px, 3.6vw, 56px);
 }
 .page--portfolio .divider {
   margin-top: clamp(14px, 1.5vw, 22px);
@@ -2343,7 +2354,8 @@ html:not(.motion) .beat--1::before {
   /* 2026-12-15: was clamp(56px, 7vw, 104px), which left ~208px between two
      projects at 1512px. The hairline does the separating; this keeps a clear
      break without the dead band. */
-  padding-block: clamp(40px, 4.6vw, 72px);
+  /* 2026-12-19: Open Live Website to the next project name was ~140px at 1512px; now ~100px. */
+  padding-block: clamp(32px, 3.4vw, 52px);
 }
 /* The intro's hairline already does the separating, so the first project sits
    closer under it than the projects sit to each other (Noah, 2026-12-13). */
