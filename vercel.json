@@ -40,14 +40,25 @@
   ],
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/",
       "has": [
         {
           "type": "host",
           "value": "minutemen-marketing-[a-z0-9]+-minutemen-marketing\\.vercel\\.app"
         }
       ],
-      "destination": "https://minutemen-marketing-git-preview-minutemen-marketing.vercel.app/:path*",
+      "destination": "https://minutemen-marketing-git-preview-minutemen-marketing.vercel.app/",
+      "permanent": false
+    },
+    {
+      "source": "/:path([^.]+)",
+      "has": [
+        {
+          "type": "host",
+          "value": "minutemen-marketing-[a-z0-9]+-minutemen-marketing\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://minutemen-marketing-git-preview-minutemen-marketing.vercel.app/:path",
       "permanent": false
     }
   ]
