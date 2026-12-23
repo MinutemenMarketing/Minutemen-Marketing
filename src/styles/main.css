@@ -2757,3 +2757,16 @@ html:not(.motion) .beat--1::before {
 @media (min-width: 3000px) {
   html:not(:has(.hero)) { zoom: 1.6; }
 }
+
+/* Contact form at tablet widths (2026-12-23). A text input's built-in width (~250px) was wider
+   than its half of the form at ~1024px, so Your name ran into Business name and past the panel's
+   padding; long service names squeezed their checkboxes to 14-16px. Inputs fill their column and
+   may shrink; checkboxes keep 20px. */
+.field input:not([type="checkbox"]),
+.field textarea {
+  width: 100%;
+  min-width: 0;
+}
+.check input {
+  flex-shrink: 0;
+}
