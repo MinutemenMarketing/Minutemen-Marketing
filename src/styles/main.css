@@ -2325,7 +2325,7 @@ html:not(.motion) .beat--1::before {
 }
 .rail__num {
   display: block;
-  font: 500 0.6875rem/1 var(--display);
+  font: 500 0.75rem/1 var(--display);
   letter-spacing: 0.18em;
   font-variant-numeric: tabular-nums;
   color: var(--ink-2);
@@ -2745,4 +2745,15 @@ html:not(.motion) .beat--1::before {
     max-width: 34ch;
     font-size: clamp(1.125rem, 2.6vw, 1.625rem);
   }
+}
+
+/* Big monitors (2026-12-23). Above ~2200px wide the 1240px column and its type read small and
+   sit in a lot of empty paper. Scale the whole layout up so a 27-32" screen at 100% looks like the
+   site does on a laptop. CSS zoom keeps every proportion, including the portfolio windows. Not on
+   Home: its scroll-story canvas sizes itself to the real viewport and is full-bleed already. */
+@media (min-width: 2200px) {
+  html:not(:has(.hero)) { zoom: 1.25; }
+}
+@media (min-width: 3000px) {
+  html:not(:has(.hero)) { zoom: 1.6; }
 }
