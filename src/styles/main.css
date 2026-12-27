@@ -996,6 +996,8 @@ html:not(.motion) .beat--1::before {
 }
 .carousel__view {
   overflow: hidden;
+  /* the page still scrolls vertically over the cards; sideways drags are carousel swipes (carousel.js) */
+  touch-action: pan-y;
   padding-block: 12px;
   /* the row's edges fade out, as on the Bang Bang reviews */
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%);

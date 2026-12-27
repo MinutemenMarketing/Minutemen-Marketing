@@ -107,26 +107,34 @@ export function initCarousel(root, { reduceMotion }) {
     if (e.key === 'ArrowRight') (e.preventDefault(), go(index + 1));
   });
 
-  // Swipe (touch or pen): a clear horizontal drag of 40px or more.
+  // Swipe (touch or pen) on the cards: a clear horizontal drag of 40px or more moves one project,
+  // through the same go() the arrows use. The view is touch-action: pan-y (main.css), so the browser
+  // keeps vertical page scrolling and hands horizontal drags to us; a drag it claims for scrolling
+  // ends in pointercancel and never changes the slide. A tap (under 10px of movement) still follows
+  // the active card's link.
+  const view = $('.carousel__view', root);
   let startX = null;
   let startY = 0;
   let swiped = false;
-  root.addEventListener('pointerdown', (e) => {
-    if (e.pointerType === 'mouse') return;
+  view.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' || !e.isPrimary) return;
     startX = e.clientX;
     startY = e.clientY;
     swiped = false;
   });
-  root.addEventListener('pointerup', (e) => {
+  view.addEventListener('pointerup', (e) => {
     if (startX === null) return;
     const dx = e.clientX - startX;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(e.clientY - startY)) {
+    const dy = e.clientY - startY;
+    startX = null;
+    if (Math.abs(dx) >= 10) {
+      // Any real drag swallows the click that may follow, so a sideways nudge never opens a link.
       swiped = true;
       setTimeout(() => (swiped = false), 400);
-      go(index + (dx < 0 ? 1 : -1));
     }
-    startX = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) go(index + (dx < 0 ? 1 : -1));
   });
+  view.addEventListener('pointercancel', () => (startX = null));
 
   if (reduceMotion) root.classList.add('is-instant');
   new ResizeObserver(layout).observe(root);
