@@ -6,8 +6,11 @@
 const FRAME_TIMEOUT = 15000;
 // Each site renders at a standard laptop viewport and is scaled to fit its window, so the layout is
 // exactly what a desktop visitor sees (Noah, 2026-11-08), on every screen size.
-const DESKTOP = { w: 1600, h: 900 };
-const MIN_NATIVE = 1024;
+// Desktop mode (2026-12-31): windows narrower than 1440px rendered the site at their own width,
+// about 1080px on a laptop, where Gym Grindz switches to its menu button and Beauty & Wellness drops
+// a nav link. Below 1440px the site now renders at a 1440px desktop width, scaled to the window.
+const DESKTOP_W = 1440;
+const MIN_NATIVE = 1440;
 // Phone windows render the site at the window's own width (its real mobile layout), but never
 // narrower than the narrowest real phone: below 320px the client sites' text runs off the side.
 const MIN_PHONE = 320;
@@ -96,12 +99,21 @@ function mount(win) {
       return;
     }
     const native = W >= MIN_NATIVE || phone;
-    frame.width = native ? W : DESKTOP.w;
-    frame.height = native ? H : DESKTOP.h;
     view.classList.toggle('is-native', native);
-    view.style.removeProperty('--frame-w');
-    view.style.removeProperty('--frame-h');
-    view.style.setProperty('--frame-scale', native ? '1' : String(W / DESKTOP.w));
+    if (native) {
+      frame.width = W;
+      frame.height = H;
+      view.style.removeProperty('--frame-w');
+      view.style.removeProperty('--frame-h');
+      view.style.setProperty('--frame-scale', '1');
+      return;
+    }
+    // Same shape as the window, so the scaled site fills it edge to edge.
+    frame.width = DESKTOP_W;
+    frame.height = Math.round((H * DESKTOP_W) / W);
+    view.style.setProperty('--frame-w', DESKTOP_W + 'px');
+    view.style.setProperty('--frame-h', frame.height + 'px');
+    view.style.setProperty('--frame-scale', String(W / DESKTOP_W));
   };
   new ResizeObserver(fit).observe(view);
   fit();
