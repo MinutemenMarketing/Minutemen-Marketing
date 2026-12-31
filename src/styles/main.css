@@ -2754,10 +2754,10 @@ html:not(.motion) .beat--1::before {
    site does on a laptop. CSS zoom keeps every proportion, including the portfolio windows. Not on
    Home: its scroll-story canvas sizes itself to the real viewport and is full-bleed already. */
 @media (min-width: 2200px) {
-  html:not(:has(.hero)) { zoom: 1.25; }
+  html:not(:has(.hero)) { zoom: 1.25; --page-zoom: 1.25; }
 }
 @media (min-width: 3000px) {
-  html:not(:has(.hero)) { zoom: 1.6; }
+  html:not(:has(.hero)) { zoom: 1.6; --page-zoom: 1.6; }
 }
 
 /* Contact form at tablet widths (2026-12-23). A text input's built-in width (~250px) was wider
@@ -2771,4 +2771,39 @@ html:not(.motion) .beat--1::before {
 }
 .check input {
   flex-shrink: 0;
+}
+
+
+/* About, first screen (2026-12-31): "Why we started" fills the whole first screen, so the founders'
+   photos start below the fold instead of peeking in at the bottom. Bigger headline and quote.
+   Height is divided by the big-monitor zoom, which would otherwise scale 100svh past the screen. */
+.page--about .page__first {
+  box-sizing: border-box;
+  min-height: calc(100svh / var(--page-zoom, 1));
+  padding-top: calc(var(--nav-h) + clamp(32px, 4vw, 64px));
+  padding-bottom: clamp(48px, 6vw, 96px);
+  align-content: center;
+}
+.page--about .page__first .h2 em {
+  display: block;
+}
+.page--about .page__first .h2 {
+  font-size: clamp(2.75rem, 5.6vw, 5.25rem);
+  line-height: 1.02;
+}
+.page--about .note__quote p {
+  font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+  line-height: 1.55;
+}
+.page--about .note__by {
+  margin-top: 24px;
+}
+@media (min-width: 1024px) {
+  .page--about .page__first {
+    grid-template-columns: 7fr 6fr;
+    align-items: center;
+  }
+  .page--about .page__first .h2 em {
+    white-space: nowrap;
+  }
 }
