@@ -23,7 +23,7 @@ export function initFrames(windows) {
     for (const w of windows) {
       const li = w.closest('.project');
       const head = li?.querySelector('.project__head');
-      const btn = li?.querySelector(':scope > .link-out');
+      const btn = li?.querySelector('.link-out');
       if (head && btn) li.style.setProperty('--chrome-h', Math.ceil(head.offsetHeight + btn.offsetHeight) + 'px');
     }
   };
@@ -207,4 +207,49 @@ export function initProjectRail(list) {
   // The display face changes the link heights when it swaps in.
   document.fonts?.ready.then(place);
   window.addEventListener('resize', place);
+}
+
+/* ---------- Project Info ----------
+   Each project's case study (what they needed, what we built) sits in a closed panel under its own
+   button. A closed panel is [hidden], so it takes no space and is out of the tab order and the
+   accessibility tree. Projects open and close independently. */
+export function initProjectInfo(buttons, { reduceMotion }) {
+  for (const btn of buttons) {
+    const panel = document.getElementById(btn.getAttribute('aria-controls'));
+    const label = btn.querySelector('.info-btn__label');
+    if (!panel || !label) continue;
+    let anim = null;
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      label.textContent = open ? 'Hide Project Info' : 'Project Info';
+      // A click mid-animation carries on from the height showing now.
+      const from = panel.hidden ? 0 : panel.offsetHeight;
+      anim?.cancel();
+      if (reduceMotion) {
+        panel.hidden = !open;
+        return;
+      }
+      panel.hidden = false;
+      const to = open ? panel.offsetHeight : 0;
+      panel.style.overflow = 'hidden';
+      // The row gap above the panel is part of the movement, so nothing jumps at either end.
+      const gap = parseFloat(getComputedStyle(panel.parentElement).rowGap) || 0;
+      const at = (height) => ({
+        height: height + 'px',
+        marginTop: (height ? 0 : -gap) + 'px',
+        opacity: height ? 1 : 0,
+      });
+      const run = panel.animate([at(from), at(to)], {
+        duration: 320,
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      });
+      anim = run;
+      run.onfinish = () => {
+        panel.style.overflow = '';
+        panel.hidden = !open;
+        anim = null;
+      };
+    });
+  }
 }

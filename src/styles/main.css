@@ -2479,9 +2479,71 @@ html:not(.motion) .beat--1::before {
    list ran without one. The page head and the projects now share one left edge at every
    width (2026-12-18), so the bullet sits in the gutter here exactly as it does on desktop
    and wrapped lines stay against the text. */
-.project > .link-out {
-  justify-self: start;
+/* The live-site link and the Project Info button share one row (2027-01-01). The case study sits in
+   the panel under them, closed until asked for (src/portfolio.js). */
+.project__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 32px;
+}
+.project__actions .link-out {
   margin-top: 0;
+}
+.info-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  /* wide enough for "Hide Project Info", so the button never changes size */
+  min-width: 12rem;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  font: 500 0.9375rem/1 var(--display);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--micro) var(--ease), color var(--micro) var(--ease);
+}
+.info-btn[aria-expanded='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+@media (hover: hover) {
+  .info-btn:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+}
+.info-btn__chev {
+  flex: none;
+  transition: transform 320ms var(--ease);
+}
+.info-btn[aria-expanded='true'] .info-btn__chev {
+  transform: rotate(180deg);
+}
+.reduced .info-btn__chev {
+  transition: none;
+}
+/* Small phones: the button takes its own line, so the longer label cannot make it jump rows. */
+@media (max-width: 479px) {
+  .project__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .project__actions .link-out {
+    align-self: flex-start;
+  }
+}
+.project__info[hidden] {
+  display: none;
+}
+.project__info .brief {
+  padding-top: 8px;
 }
 /* Phones centred the project name, the brief and the button while the page title and
    subtitle above them stayed on the gutter, so the header and the projects sat on two
@@ -2685,12 +2747,11 @@ html:not(.motion) .beat--1::before {
   .project .browser {
     order: 1;
   }
-  .project > .link-out {
+  .project__actions {
     order: 2;
   }
-  .project .brief {
+  .project__info {
     order: 3;
-    margin-top: 16px;
   }
   .project .browser {
     /* The screen's height: at most 62% of the small viewport less the 26px bar and 6px bezel, and
